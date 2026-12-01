@@ -1,0 +1,45 @@
+# jnix
+
+Third-party packages that nixpkgs lacks, built every day into the
+[justanoobcoder](https://justanoobcoder.cachix.org) Cachix cache.
+
+| Package        | Upstream                                                      | Updated by CI |
+| -------------- | ------------------------------------------------------------- | ------------- |
+| `mailcraft`    | [ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft)     | yes           |
+| `fcitx5-areca` | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME) | yes           |
+| `clice`        | [clice-io/clice](https://github.com/clice-io/clice)           | no: x86_64 uses a fork's pre-release |
+
+## How it is published
+
+`.github/workflows/publish.yml` runs daily at 21:00 (Asia/Ho_Chi_Minh), on every push to `main`
+and by hand. A daily run first runs `scripts/update`: it bumps nixpkgs, then each package with
+[nix-update](https://github.com/Mic92/nix-update), one commit each. A bump that doesn't build is
+dropped and the run fails after publishing the rest. The run then builds every package, pushes
+the closures to Cachix, pushes the bumps to `main` and moves the `cachix` branch.
+
+Follow the `cachix` branch, never `main`: it only points at commits whose builds are in the
+cache.
+
+## Using it
+
+```nix
+inputs.jnix.url = "github:justanoobcoder/jnix/cachix";
+```
+
+```nix
+nix.settings = {
+  substituters = [ "https://justanoobcoder.cachix.org" ];
+  trusted-public-keys = [ "justanoobcoder.cachix.org-1:D2/vJZSn8o8Fpsxzbjc9tHo2/D1ejBUqc4r71UvDVyk=" ];
+};
+environment.systemPackages = [ inputs.jnix.packages.${pkgs.stdenv.hostPlatform.system}.mailcraft ];
+```
+
+The packages are built against jnix's own nixpkgs. A store path only matches the cache when
+evaluated from that nixpkgs, so don't override `jnix`'s `nixpkgs` input. `fcitx5-areca` is a
+plugin loaded into the system's fcitx5, so it must be built against the same nixpkgs as the
+system: make the system's `nixpkgs` follow `jnix/nixpkgs` rather than the other way round.
+
+## Adding a package
+
+Add `packages/<name>.nix` as a flake-parts module setting `perSystem.packages.<name>`, and add the
+name to `updatable` in `scripts/update` if nix-update can bump it.

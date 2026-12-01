@@ -1,0 +1,70 @@
+name: Publish
+
+# Daily: bump nixpkgs and the packages (scripts/update), push the bumps to main, build every
+# package into the justanoobcoder Cachix cache and only then move the cachix branch, which
+# consumers follow, so it only ever points at commits whose builds are in the cache. A push to
+# main publishes the same way, without the bumps.
+on:
+  schedule:
+    - cron: "0 14 * * *" # 21:00 Asia/Ho_Chi_Minh
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: cachix/install-nix-action@v31
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Paths are pushed by hand below, before the cachix branch moves; the action's own push
+      # runs at the end of the job, after it.
+      - uses: cachix/cachix-action@v17
+        with:
+          name: justanoobcoder
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          skipPush: true
+
+      - name: Update
+        id: update
+        if: github.event_name != 'push'
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ./scripts/update
+
+      - name: Build
+        run: |
+          nix eval --json .#packages.x86_64-linux --apply builtins.attrNames \
+            | jq -r '.[] | ".#packages.x86_64-linux.\(.)"' \
+            | xargs nix build -L --no-link --print-out-paths > out-paths
+
+      - name: Push to Cachix
+        run: |
+          nix-store -qR $(cat out-paths) | cachix push justanoobcoder
+
+      # A push with GITHUB_TOKEN starts no other workflow run, so this doesn't publish twice.
+      - name: Push bumps and move the cachix branch
+        run: |
+          git push origin HEAD:main
+          git push origin HEAD:cachix
+
+      - name: Report failed updates
+        if: steps.update.outcome == 'failure'
+        run: |
+          echo "::error::some updates failed; see the Update step"
+          exit 1

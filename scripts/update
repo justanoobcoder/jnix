@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Bumps nixpkgs and every package that follows an upstream release, one commit each. A bump that
+# doesn't build is dropped and reported, so the others still go out; the script then fails so the
+# run shows it.
+set -uo pipefail
+
+# Packages nix-update can bump from their upstream releases. clice is left out: its x86_64 binary
+# comes from a pre-release of a fork (see packages/clice.nix).
+updatable=(mailcraft fcitx5-areca)
+
+system=x86_64-linux
+failed=()
+
+build() {
+  nix build -L --no-link "$@"
+}
+
+all() {
+  nix eval --json ".#packages.$system" --apply builtins.attrNames | jq -r --arg s "$system" '.[] | ".#packages.\($s).\(.)"'
+}
+
+commit() {
+  git add -A
+  git diff --cached --quiet || git commit -q -m "$1"
+}
+
+if nix flake update nixpkgs && mapfile -t attrs < <(all) && build "${attrs[@]}"; then
+  commit "chore(flake): update nixpkgs"
+else
+  echo "::warning::nixpkgs update doesn't build; kept the old lock"
+  git checkout -- flake.lock
+  failed+=(nixpkgs)
+fi
+
+for pkg in "${updatable[@]}"; do
+  old=$(nix eval --raw ".#packages.$system.$pkg.version")
+  if ! nix run --inputs-from . nixpkgs#nix-update -- --flake "$pkg"; then
+    echo "::warning::$pkg: nix-update failed"
+    git checkout -- .
+    failed+=("$pkg")
+    continue
+  fi
+  new=$(nix eval --raw ".#packages.$system.$pkg.version")
+  [[ $old == "$new" ]] && continue
+  if build ".#packages.$system.$pkg"; then
+    commit "feat($pkg): bump to $new"
+  else
+    echo "::warning::$pkg $new doesn't build; kept $old"
+    git checkout -- .
+    failed+=("$pkg")
+  fi
+done
+
+if ((${#failed[@]})); then
+  echo "::error::not updated: ${failed[*]}"
+  exit 1
+fi
