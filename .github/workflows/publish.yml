@@ -22,7 +22,11 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      # Full history: with the default depth-1 clone the runner lacks the cachix branch's tip,
+      # so git can't prove the push below is a fast-forward and rejects it.
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - uses: cachix/install-nix-action@v31
         with:
