@@ -3,11 +3,12 @@
 Third-party packages that nixpkgs lacks, built every day into the
 [justanoobcoder](https://justanoobcoder.cachix.org) Cachix cache.
 
-| Package        | Upstream                                                      | Updated by CI |
-| -------------- | ------------------------------------------------------------- | ------------- |
-| `mailcraft`    | [ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft)     | yes           |
-| `fcitx5-areca` | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME) | yes           |
-| `clice`        | [clice-io/clice](https://github.com/clice-io/clice)           | no: x86_64 uses a fork's pre-release |
+| Package        | Upstream                                                        | Updated by CI                        |
+| -------------- | --------------------------------------------------------------- | ------------------------------------ |
+| `mailcraft`    | [ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft)       | yes                                  |
+| `fcitx5-areca` | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)   | yes                                  |
+| `clice`        | [clice-io/clice](https://github.com/clice-io/clice)             | no: x86_64 uses a fork's pre-release |
+| `rustidian`    | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian) | yes                                  |
 
 ## How it is published
 

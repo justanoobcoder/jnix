@@ -6,7 +6,7 @@ set -uo pipefail
 
 # Packages nix-update can bump from their upstream releases. clice is left out: its x86_64 binary
 # comes from a pre-release of a fork (see packages/clice.nix).
-updatable=(mailcraft fcitx5-areca)
+updatable=(mailcraft fcitx5-areca rustidian)
 
 system=x86_64-linux
 failed=()
