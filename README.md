@@ -11,7 +11,7 @@ Third-party packages that nixpkgs lacks, built every day into the
 
 ## How it is published
 
-`.github/workflows/publish.yml` runs daily at 21:00 (Asia/Ho_Chi_Minh), on every push to `main`
+`.github/workflows/publish.yml` runs daily at 21:17 (Asia/Ho_Chi_Minh), on every push to `main`
 and by hand. A daily run first runs `scripts/update`: it bumps nixpkgs, then each package with
 [nix-update](https://github.com/Mic92/nix-update), one commit each. A bump that doesn't build is
 dropped and the run fails after publishing the rest. The run then builds every package, pushes

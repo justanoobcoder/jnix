@@ -6,7 +6,7 @@ name: Publish
 # main publishes the same way, without the bumps.
 on:
   schedule:
-    - cron: "0 14 * * *" # 21:00 Asia/Ho_Chi_Minh
+    - cron: "17 14 * * *" # 21:17 Asia/Ho_Chi_Minh, off the hour to avoid peak-load delays
   push:
     branches: [main]
   workflow_dispatch:
