@@ -5,16 +5,16 @@
       # MailCraft, the IMAP/SMTP mail client, built from source: nixpkgs has none.
       packages.mailcraft = pkgs.rustPlatform.buildRustPackage (finalAttrs: {
         pname = "mailcraft";
-        version = "0.43.0";
+        version = "0.44.0";
 
         src = pkgs.fetchFromGitHub {
           owner = "ZIDAN44";
           repo = "mailcraft";
           tag = "v${finalAttrs.version}";
-          hash = "sha256-PopDZs1H4OmgmY+FQwWHI2MFWq2vaFgpuyEdDaWJdlI=";
+          hash = "sha256-P9vMbmzTmm7DO5h3godsrB+my6q4V11u2R70wHNlc8E=";
         };
 
-        cargoHash = "sha256-hZhziNz6bRXu8v62sIoeUmPjOGi7rRdoREUJXPiajbQ=";
+        cargoHash = "sha256-lnvBqn+/9f350Nc1h2XkuU4ZYnWmCvRHdxPI5DOcLuM=";
 
         cargoBuildFlags = [
           "-p"
@@ -30,7 +30,7 @@
         # DejaVu Sans), none of which exist on NixOS; egui's own fallback has no Vietnamese
         # (U+1Exx). Point the DejaVu ones at the store.
         postPatch = ''
-          substituteInPlace apps/mailcraft/src/desktop/ui_font.rs apps/mailcraft/src/desktop.rs apps/mailcraft/src/main.rs \
+          substituteInPlace apps/mailcraft/src/desktop/ui_font.rs apps/mailcraft/src/main.rs \
             --replace-fail /usr/share/fonts/truetype/dejavu ${pkgs.dejavu_fonts}/share/fonts/truetype
         '';
 
