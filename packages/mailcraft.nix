@@ -5,16 +5,16 @@
       # MailCraft, the IMAP/SMTP mail client, built from source: nixpkgs has none.
       packages.mailcraft = pkgs.rustPlatform.buildRustPackage (finalAttrs: {
         pname = "mailcraft";
-        version = "0.44.0";
+        version = "0.45.0";
 
         src = pkgs.fetchFromGitHub {
           owner = "ZIDAN44";
           repo = "mailcraft";
           tag = "v${finalAttrs.version}";
-          hash = "sha256-P9vMbmzTmm7DO5h3godsrB+my6q4V11u2R70wHNlc8E=";
+          hash = "sha256-VSWyfLz2xf22EE1ISbkYc+rjh4M31VxJkorRDXi13Ds=";
         };
 
-        cargoHash = "sha256-lnvBqn+/9f350Nc1h2XkuU4ZYnWmCvRHdxPI5DOcLuM=";
+        cargoHash = "sha256-mM5wkY/T6HOJ0iilqvuV5mKvy2hU8UpQSEkKxfokq78=";
 
         cargoBuildFlags = [
           "-p"
