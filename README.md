@@ -3,12 +3,18 @@
 Third-party packages that nixpkgs lacks, built every day into the
 [justanoobcoder](https://justanoobcoder.cachix.org) Cachix cache.
 
-| Package        | Upstream                                                        | Updated by CI                        |
-| -------------- | --------------------------------------------------------------- | ------------------------------------ |
-| `mailcraft`    | [ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft)       | yes                                  |
-| `fcitx5-areca` | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)   | yes                                  |
-| `clice`        | [clice-io/clice](https://github.com/clice-io/clice)             | no: x86_64 uses a fork's pre-release |
-| `rustidian`    | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian) | yes                                  |
+| Package        | Upstream                                                          | Updated by CI                        |
+| -------------- | ----------------------------------------------------------------- | ------------------------------------ |
+| `mailcraft`    | [ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft)         | yes                                  |
+| `fcitx5-areca` | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)     | yes                                  |
+| `clice`        | [clice-io/clice](https://github.com/clice-io/clice)               | no: x86_64 uses a fork's pre-release |
+| `rustidian`    | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |
+| `photocraft`   | [storytold/photocraft](https://github.com/storytold/photocraft)   | yes                                  |
+| `vectorcraft`  | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | yes                                  |
+| `pdfcraft`     | [storytold/pdfcraft](https://github.com/storytold/pdfcraft)       | yes                                  |
+| `wordcraft`    | [storytold/wordcraft](https://github.com/storytold/wordcraft)     | yes                                  |
+| `gridcraft`    | [storytold/gridcraft](https://github.com/storytold/gridcraft)     | yes                                  |
+| `deckcraft`    | [storytold/deckcraft](https://github.com/storytold/deckcraft)     | yes                                  |
 
 ## How it is published
 
@@ -44,3 +50,8 @@ system: make the system's `nixpkgs` follow `jnix/nixpkgs` rather than the other 
 
 Add `packages/<name>.nix` as a flake-parts module setting `perSystem.packages.<name>`, and add the
 name to `updatable` in `scripts/update` if nix-update can bump it.
+
+An ArtCraft app from storytold is a `packages/<name>.nix` calling `packages/_craftapp.nix` with its
+name, version, hash and description; it repackages the prebuilt Linux release. The apps' text tools
+look for fonts only under `/usr/share/fonts`, so on NixOS link that to the system fonts
+(`fonts.fontDir.enable` and a tmpfiles `L+` rule to `/run/current-system/sw/share/X11/fonts`).

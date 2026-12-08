@@ -1,0 +1,12 @@
+{
+  perSystem =
+    { pkgs, ... }:
+    {
+      packages.wordcraft = pkgs.callPackage ./_craftapp.nix {
+        pname = "wordcraft";
+        version = "0.20.2";
+        hash = "sha256-kAUsM7GL7fu7HHZ7GiqWIb4hCu+hOATyyliVkbZZM5o=";
+        description = "Word-style word processor";
+      };
+    };
+}
