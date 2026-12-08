@@ -6,7 +6,7 @@ set -uo pipefail
 
 # Packages nix-update can bump from their upstream releases. clice is left out: its x86_64 binary
 # comes from a pre-release of a fork (see packages/clice.nix).
-updatable=(mailcraft fcitx5-areca rustidian)
+updatable=(mailcraft fcitx5-areca rustidian photocraft vectorcraft pdfcraft wordcraft gridcraft deckcraft)
 
 system=x86_64-linux
 failed=()
@@ -34,7 +34,9 @@ fi
 
 for pkg in "${updatable[@]}"; do
   old=$(nix eval --raw ".#packages.$system.$pkg.version")
-  if ! nix run --inputs-from . nixpkgs#nix-update -- --flake "$pkg"; then
+  # Each package's version and hash live in packages/<name>.nix; without the override, nix-update
+  # edits the file that defines `version`, which for the craft apps is the shared _craftapp.nix.
+  if ! nix run --inputs-from . nixpkgs#nix-update -- --flake "$pkg" --override-filename "packages/$pkg.nix"; then
     echo "::warning::$pkg: nix-update failed"
     git checkout -- .
     failed+=("$pkg")
