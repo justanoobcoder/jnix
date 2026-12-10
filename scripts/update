@@ -5,7 +5,7 @@
 set -uo pipefail
 
 # Packages nix-update can bump from their upstream releases.
-updatable=(mailcraft fcitx5-areca clice rustidian photocraft vectorcraft pdfcraft wordcraft gridcraft deckcraft)
+updatable=(mailcraft fcitx5-areca clice rustidian photocraft vectorcraft pdfcraft wordcraft gridcraft deckcraft zalux)
 
 system=x86_64-linux
 failed=()
