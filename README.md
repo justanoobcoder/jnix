@@ -7,7 +7,7 @@ Third-party packages that nixpkgs lacks, built every day into the
 | -------------- | ----------------------------------------------------------------- | ------------------------------------ |
 | `mailcraft`    | [ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft)         | yes                                  |
 | `fcitx5-areca` | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)     | yes                                  |
-| `clice`        | [clice-io/clice](https://github.com/clice-io/clice)               | no: x86_64 uses a fork's pre-release |
+| `clice`        | [clice-io/clice](https://github.com/clice-io/clice)               | yes                                  |
 | `rustidian`    | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |
 | `photocraft`   | [storytold/photocraft](https://github.com/storytold/photocraft)   | yes                                  |
 | `vectorcraft`  | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | yes                                  |
