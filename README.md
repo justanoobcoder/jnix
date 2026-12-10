@@ -5,7 +5,7 @@ Third-party packages that nixpkgs lacks, built every day into the
 
 | Package        | Upstream                                                          | Updated by CI                        |
 | -------------- | ----------------------------------------------------------------- | ------------------------------------ |
-| `mailcraft`    | [ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft)         | yes                                  |
+| `mailcraft`    | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft)         | yes                                  |
 | `fcitx5-areca` | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)     | yes                                  |
 | `clice`        | [clice-io/clice](https://github.com/clice-io/clice)               | yes                                  |
 | `rustidian`    | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |

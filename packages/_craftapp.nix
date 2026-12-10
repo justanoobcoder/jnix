@@ -1,6 +1,7 @@
-# An ArtCraft app (storytold/<pname>) from its prebuilt Linux release. The apps are pure Rust, but
-# building them from source would mean one cargo build per app on every bump; the release tarball
-# already holds bin/ and share/ (desktop file, icons, MIME types).
+# An ArtCraft app (storytold/<pname>), or one that releases the same way (<owner>/<pname>), from its
+# prebuilt Linux release. The apps are pure Rust, but building them from source would mean one cargo
+# build per app on every bump; the release tarball already holds bin/ and share/ (desktop file,
+# icons, MIME types).
 {
   lib,
   stdenv,
@@ -18,6 +19,7 @@
   libxcursor,
   libxi,
   libxrandr,
+  owner ? "storytold",
   pname,
   version,
   hash,
@@ -28,7 +30,7 @@ stdenv.mkDerivation {
   inherit pname version;
 
   src = fetchurl {
-    url = "https://github.com/storytold/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.tar.gz";
+    url = "https://github.com/${owner}/${pname}/releases/download/v${version}/${pname}-${version}-linux-x86_64.tar.gz";
     inherit hash;
   };
 
@@ -72,8 +74,8 @@ stdenv.mkDerivation {
 
   meta = {
     inherit description;
-    homepage = "https://github.com/storytold/${pname}";
-    changelog = "https://github.com/storytold/${pname}/releases/tag/v${version}";
+    homepage = "https://github.com/${owner}/${pname}";
+    changelog = "https://github.com/${owner}/${pname}/releases/tag/v${version}";
     license = with lib.licenses; [
       mit
       asl20
