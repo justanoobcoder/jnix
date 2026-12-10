@@ -3,12 +3,13 @@ name: Publish
 # Daily: bump nixpkgs and the packages (scripts/update), push the bumps to main, build every
 # package into the justanoobcoder Cachix cache and only then move the cachix branch, which
 # consumers follow, so it only ever points at commits whose builds are in the cache. A push to
-# main publishes the same way, without the bumps.
+# main publishes the same way, without the bumps, unless it only touches Markdown files.
 on:
   schedule:
     - cron: "17 14 * * *" # 21:17 Asia/Ho_Chi_Minh, off the hour to avoid peak-load delays
   push:
     branches: [main]
+    paths-ignore: ["**.md"]
   workflow_dispatch:
 
 concurrency:
