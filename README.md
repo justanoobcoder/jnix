@@ -5,24 +5,25 @@ Third-party packages that nixpkgs lacks, built every day into the
 
 | Package        | Upstream                                                          | Updated by CI                        |
 | -------------- | ----------------------------------------------------------------- | ------------------------------------ |
-| `mailcraft`    | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft)         | yes                                  |
-| `fcitx5-areca` | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)     | yes                                  |
 | `clice`        | [clice-io/clice](https://github.com/clice-io/clice)               | yes                                  |
-| `rustidian`    | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |
-| `photocraft`   | [storytold/photocraft](https://github.com/storytold/photocraft)   | yes                                  |
-| `vectorcraft`  | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | yes                                  |
-| `pdfcraft`     | [storytold/pdfcraft](https://github.com/storytold/pdfcraft)       | yes                                  |
-| `wordcraft`    | [storytold/wordcraft](https://github.com/storytold/wordcraft)     | yes                                  |
-| `gridcraft`    | [storytold/gridcraft](https://github.com/storytold/gridcraft)     | yes                                  |
 | `deckcraft`    | [storytold/deckcraft](https://github.com/storytold/deckcraft)     | yes                                  |
+| `fcitx5-areca` | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)     | yes                                  |
+| `gridcraft`    | [storytold/gridcraft](https://github.com/storytold/gridcraft)     | yes                                  |
+| `mailcraft`    | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft)         | yes                                  |
+| `pdfcraft`     | [storytold/pdfcraft](https://github.com/storytold/pdfcraft)       | yes                                  |
+| `photocraft`   | [storytold/photocraft](https://github.com/storytold/photocraft)   | yes                                  |
+| `rustidian`    | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |
+| `vectorcraft`  | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | yes                                  |
+| `wordcraft`    | [storytold/wordcraft](https://github.com/storytold/wordcraft)     | yes                                  |
 
 ## How it is published
 
 `.github/workflows/publish.yml` runs daily at 21:17 (Asia/Ho_Chi_Minh), on every push to `main`
-and by hand. A daily run first runs `scripts/update`: it bumps nixpkgs, then each package with
-[nix-update](https://github.com/Mic92/nix-update), one commit each. A bump that doesn't build is
-dropped and the run fails after publishing the rest. The run then builds every package, pushes
-the closures to Cachix, pushes the bumps to `main` and moves the `cachix` branch.
+that touches more than Markdown files, and by hand. A daily run first runs `scripts/update`: it
+bumps nixpkgs, then each package with [nix-update](https://github.com/Mic92/nix-update), one
+commit each. A bump that doesn't build is dropped and the run fails after publishing the
+rest. The run then builds every package, pushes the closures to Cachix, pushes the bumps to
+`main` and moves the `cachix` branch.
 
 Follow the `cachix` branch, never `main`: it only points at commits whose builds are in the
 cache.
