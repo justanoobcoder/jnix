@@ -14,7 +14,7 @@
           owner = "todo-laterx";
           repo = "zalux-r";
           tag = "v${finalAttrs.version}";
-          hash = "sha256-uHpQSPlaEAP/fbnh1S8h7ydB2jv2+w39sSIOC2B20+c=";
+          hash = "sha256-F7mqCsPUv26k/07cnJAI4g+JKFFIyeo7PUNZvXGoLTE=";
         };
 
         cargoHash = "sha256-a1wbQ0ipWtklox70zWI4wCCmtn5JEHssKdw0/lZJn9w=";
