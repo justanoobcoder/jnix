@@ -24,6 +24,11 @@
         postPatch = ''
           substituteInPlace src/system/window_state.rs \
             --replace-fail 'Exec=\"{exe}\"' 'Exec=zalux-r'
+
+          # GPUI's Wayland backend neither reports the text around the cursor nor deletes it when
+          # asked to, so input methods can't edit committed text.
+          patch -p1 -d "$cargoDepsCopy"/source-registry-0/gpui-pre-linux-* \
+            < ${./zalux-surrounding-text.patch}
         '';
 
         nativeBuildInputs = with pkgs; [
