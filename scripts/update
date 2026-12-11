@@ -36,9 +36,9 @@ for pkg in "${updatable[@]}"; do
   # clice publishes nightlies as pre-releases, which only the releases API tells apart.
   flags=()
   [[ $pkg == clice ]] && flags=(--use-github-releases)
-  # Each package's version and hash live in packages/<name>.nix; without the override, nix-update
-  # edits the file that defines `version`, which for the craft apps is the shared _craftapp.nix.
-  if ! nix run --inputs-from . nixpkgs#nix-update -- --flake "$pkg" "${flags[@]}" --override-filename "packages/$pkg.nix"; then
+  # Each package's version and hash live in packages/<name>/default.nix; without the override, nix-update
+  # edits the file that defines `version`, which for the craft apps is the shared _craftapp.
+  if ! nix run --inputs-from . nixpkgs#nix-update -- --flake "$pkg" "${flags[@]}" --override-filename "packages/$pkg/default.nix"; then
     echo "::warning::$pkg: nix-update failed"
     git checkout -- .
     failed+=("$pkg")

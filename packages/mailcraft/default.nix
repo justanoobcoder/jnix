@@ -3,7 +3,7 @@
     { pkgs, ... }:
     {
       # Not from source: the release build carries the Google and Microsoft OAuth client IDs.
-      packages.mailcraft = pkgs.callPackage ./_craftapp.nix {
+      packages.mailcraft = pkgs.callPackage ../_craftapp {
         owner = "UCSLabs";
         pname = "mailcraft";
         version = "0.17.1";

@@ -2,7 +2,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      packages.gridcraft = pkgs.callPackage ./_craftapp.nix {
+      packages.gridcraft = pkgs.callPackage ../_craftapp {
         pname = "gridcraft";
         version = "0.20.0";
         hash = "sha256-yZC7gRaNUDgqxRlLCcuT20zTeiHM1RfBkPVVf1cjMWU=";

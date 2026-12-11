@@ -2,7 +2,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      packages.photocraft = pkgs.callPackage ./_craftapp.nix {
+      packages.photocraft = pkgs.callPackage ../_craftapp {
         pname = "photocraft";
         version = "0.24.6";
         hash = "sha256-tP4llN8UgaPCQ0js+qsmEehZT3Vzc7cJdfWAJjWieFk=";

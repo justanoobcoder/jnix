@@ -50,10 +50,10 @@ system: make the system's `nixpkgs` follow `jnix/nixpkgs` rather than the other 
 
 ## Adding a package
 
-Add `packages/<name>.nix` as a flake-parts module setting `perSystem.packages.<name>`, and add the
+Add `packages/<name>/default.nix` as a flake-parts module setting `perSystem.packages.<name>`, and add the
 name to `updatable` in `scripts/update` if nix-update can bump it.
 
-An ArtCraft app from storytold is a `packages/<name>.nix` calling `packages/_craftapp.nix` with its
+An ArtCraft app from storytold is a `packages/<name>/default.nix` calling `packages/_craftapp` with its
 name, version, hash and description; it repackages the prebuilt Linux release. The apps' text tools
 look for fonts only under `/usr/share/fonts`, so on NixOS link that to the system fonts
 (`fonts.fontDir.enable` and a tmpfiles `L+` rule to `/run/current-system/sw/share/X11/fonts`).

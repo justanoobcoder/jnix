@@ -2,7 +2,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      packages.wordcraft = pkgs.callPackage ./_craftapp.nix {
+      packages.wordcraft = pkgs.callPackage ../_craftapp {
         pname = "wordcraft";
         version = "0.21.0";
         hash = "sha256-wlKKkqGO7Te9GUOTI8+G+2fQUIi1ye+SWlEFwum13ec=";

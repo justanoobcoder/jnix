@@ -2,7 +2,7 @@
   perSystem =
     { pkgs, ... }:
     {
-      packages.pdfcraft = pkgs.callPackage ./_craftapp.nix {
+      packages.pdfcraft = pkgs.callPackage ../_craftapp {
         pname = "pdfcraft";
         version = "0.23.2";
         hash = "sha256-gihdRb2cpFCsRTEyjUW7JfGmBjzpqO8+gMp2V46khX4=";
