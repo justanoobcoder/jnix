@@ -5,16 +5,16 @@
       # Rustidian, the Markdown notebook for Obsidian-style vaults, built from source: nixpkgs has none.
       packages.rustidian = pkgs.rustPlatform.buildRustPackage (finalAttrs: {
         pname = "rustidian";
-        version = "0.1.9";
+        version = "0.1.10";
 
         src = pkgs.fetchFromGitHub {
           owner = "MasihMoafi";
           repo = "rustidian";
           tag = "v${finalAttrs.version}";
-          hash = "sha256-BmonY6cAzwkHlhNw2o0ctJRmIE+KNoAJbaIAKx2Wz28=";
+          hash = "sha256-DEzvbx/CGystqUPV85IWxsPNNdR0jGMZIn/7+yrgUUI=";
         };
 
-        cargoHash = "sha256-cpbHUwERh/e70PV3K67ztHZng8REC3jDHF1uktCWscw=";
+        cargoHash = "sha256-wRB3dryD6Jy2gd3MgA1XqY07fZDaOTzaqaWrpCD16fw=";
 
         nativeBuildInputs = [ pkgs.makeWrapper ];
 
