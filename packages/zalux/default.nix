@@ -8,16 +8,16 @@
       # catches up.
       packages.zalux = pkgs.rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
         pname = "zalux";
-        version = "1.1.2";
+        version = "1.2.0";
 
         src = pkgs.fetchFromGitHub {
           owner = "todo-laterx";
           repo = "zalux-r";
           tag = "v${finalAttrs.version}";
-          hash = "sha256-MErewedpEjskd4jlK9Ke+hYvSyyBGvCMoB+mT1CVWAU=";
+          hash = "sha256-B3qjgjVQM9vXixi2ORg4uF59RBp40qGI3e58wHdiuH4=";
         };
 
-        cargoHash = "sha256-xpQdedDXPdHf0saLDtLU1EySy5TquJnb4p62RrSZIzo=";
+        cargoHash = "sha256-+iRyQNpgpPUXc7mmIQnEC50KtHCtvfKa71EY7ixHs5o=";
 
         # The app writes its own path into the autostart entry. Here that would be the unwrapped
         # binary in the store, which breaks on the next garbage collection.
