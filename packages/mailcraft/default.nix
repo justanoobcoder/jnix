@@ -6,8 +6,8 @@
       packages.mailcraft = pkgs.callPackage ../_craftapp {
         owner = "UCSLabs";
         pname = "mailcraft";
-        version = "0.17.1";
-        hash = "sha256-VQ/gym6T7KjBs/mWzjKzj+4TZM26Zs1r3BkIG+FsgXQ=";
+        version = "0.18.0";
+        hash = "sha256-0jMPULQcaobdLE+tf0IrO8LdIzqJEiIT6HNbJ8M+CnA=";
         description = "Mail, calendar, contacts and tasks client for Microsoft 365, Outlook.com and IMAP";
       };
     };
