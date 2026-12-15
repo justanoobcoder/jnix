@@ -39,6 +39,10 @@ for pkg in "${updatable[@]}"; do
   if [[ $pkg == clice ]] || grep -q _craftapp "packages/$pkg/default.nix"; then
     flags=(--use-github-releases)
   fi
+  # Nimbra also tags builds of its bundled WPE WebKit (wpe-*) in the same repo.
+  if [[ $pkg == nimbra ]]; then
+    flags=(--version-regex 'v(\d+\.\d+\.\d+)$')
+  fi
   # Each package's version and hash live in packages/<name>/default.nix; without the override, nix-update
   # edits the file that defines `version`, which for the craft apps is the shared _craftapp.
   if ! nix run --inputs-from . nixpkgs#nix-update -- --flake "$pkg" "${flags[@]}" --override-filename "packages/$pkg/default.nix"; then
