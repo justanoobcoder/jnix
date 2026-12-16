@@ -58,3 +58,9 @@ An ArtCraft app from storytold is a `packages/<name>/default.nix` calling `packa
 name, version, hash and description; it repackages the prebuilt Linux release. The apps' text tools
 look for fonts only under `/usr/share/fonts`, so on NixOS link that to the system fonts
 (`fonts.fontDir.enable` and a tmpfiles `L+` rule to `/run/current-system/sw/share/X11/fonts`).
+
+`nimbra` shows mail in its bundled WPE WebKit only when WebKit's sandbox programs are at the
+paths it was built with, `/usr/bin/bwrap` and `/usr/bin/xdg-dbus-proxy`; otherwise it falls back
+to its own plain reader and editor. On NixOS link them with tmpfiles `L+` rules to
+`${pkgs.bubblewrap}/bin/bwrap` and `${pkgs.xdg-dbus-proxy}/bin/xdg-dbus-proxy`. Spell checking
+reads Hunspell dictionaries from `/usr/share/hunspell`.

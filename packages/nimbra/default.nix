@@ -8,11 +8,11 @@
       # from /nix (src/update_linux.rs).
       packages.nimbra = pkgs.stdenv.mkDerivation (finalAttrs: {
         pname = "nimbra";
-        version = "0.1.62";
+        version = "0.1.67";
 
         src = pkgs.fetchurl {
           url = "https://github.com/nimbra-mail/desktop/releases/download/v${finalAttrs.version}/nimbra-${finalAttrs.version}-linux-x86_64.tar.gz";
-          hash = "sha256-HXRhjZRJeN3PGXbqMFfL9wMB76Z4i1xPPAtmNpzchBw=";
+          hash = "sha256-HdBfyatMZFKdHbTRNz+TWsUs+okBQsuUWgIs3nuncqY=";
         };
 
         nativeBuildInputs = with pkgs; [
@@ -20,17 +20,35 @@
           wrapGAppsHook3
         ];
 
+        # Nimbra's own needs, then those of the WPE WebKit it bundles in lib/nimbra (built by
+        # upstream to be relocatable), less the libraries the bundle carries itself.
         buildInputs = with pkgs; [
-          cairo
           glib
           glib-networking
-          gtk3
           libgcc
-          libsoup_3
           libxcb
           libxkbcommon
           openssl
-          webkitgtk_4_1
+
+          at-spi2-core
+          expat
+          fontconfig
+          freetype
+          harfbuzz
+          lcms2
+          libdrm
+          libepoxy
+          libgbm
+          libgcrypt
+          libpng
+          libseccomp
+          libsoup_3
+          libtasn1
+          libwebp
+          sqlite
+          stdenv.cc.cc.lib
+          xz
+          zlib
         ];
 
         # Opened with dlopen by GPUI, so autoPatchelfHook does not see them.
@@ -45,7 +63,7 @@
         installPhase = ''
           runHook preInstall
           mkdir -p $out
-          cp -r bin share $out/
+          cp -r bin lib share $out/
           runHook postInstall
         '';
 
