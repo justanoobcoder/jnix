@@ -45,10 +45,10 @@ fi
 
 for pkg in "${updatable[@]}"; do
   old=$(nix eval --raw ".#packages.$system.$pkg.version")
-  # clice and the craft apps publish nightlies as pre-releases, which only the releases API tells
-  # apart; this keeps them on stable releases.
+  # clice and the craft apps publish nightlies as pre-releases, and rustidian its macOS previews
+  # (v*-macos.*); only the releases API tells them apart, so this keeps them on stable releases.
   flags=()
-  if [[ $pkg == clice ]] || grep -q _craftapp "packages/$pkg/default.nix"; then
+  if [[ $pkg == clice || $pkg == rustidian ]] || grep -q _craftapp "packages/$pkg/default.nix"; then
     flags=(--use-github-releases)
   fi
   # Nimbra also tags builds of its bundled WPE WebKit (wpe-*) in the same repo.
