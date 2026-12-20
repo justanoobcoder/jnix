@@ -3,20 +3,20 @@
 Third-party packages that nixpkgs lacks, built every day into the
 [justanoobcoder](https://justanoobcoder.cachix.org) Cachix cache.
 
-| Package        | Upstream                                                          | Updated by CI                        |
-| -------------- | ----------------------------------------------------------------- | ------------------------------------ |
-| `clice`        | [clice-io/clice](https://github.com/clice-io/clice)               | yes                                  |
-| `deckcraft`    | [storytold/deckcraft](https://github.com/storytold/deckcraft)     | yes                                  |
-| `fcitx5-areca` | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)     | yes                                  |
-| `gridcraft`    | [storytold/gridcraft](https://github.com/storytold/gridcraft)     | yes                                  |
-| `mailcraft`    | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft)         | yes                                  |
-| `nimbra`       | [nimbra-mail/desktop](https://github.com/nimbra-mail/desktop)     | yes                                  |
-| `pdfcraft`     | [storytold/pdfcraft](https://github.com/storytold/pdfcraft)       | yes                                  |
-| `photocraft`   | [storytold/photocraft](https://github.com/storytold/photocraft)   | yes                                  |
-| `rustidian`    | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |
-| `vectorcraft`  | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | yes                                  |
-| `wordcraft`    | [storytold/wordcraft](https://github.com/storytold/wordcraft)     | yes                                  |
-| `zalux`        | [todo-laterx/zalux-r](https://github.com/todo-laterx/zalux-r)     | yes                                  |
+| Package        | Version        | Upstream                                                          | Updated by CI                        |
+| -------------- | -------------- | ----------------------------------------------------------------- | ------------------------------------ |
+| `clice`        | 1.2.0          | [clice-io/clice](https://github.com/clice-io/clice)               | yes                                  |
+| `deckcraft`    | 0.20.0         | [storytold/deckcraft](https://github.com/storytold/deckcraft)     | yes                                  |
+| `fcitx5-areca` | 8.3.35         | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)     | yes                                  |
+| `gridcraft`    | 0.20.0         | [storytold/gridcraft](https://github.com/storytold/gridcraft)     | yes                                  |
+| `mailcraft`    | 0.18.0         | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft)         | yes                                  |
+| `nimbra`       | 0.1.74         | [nimbra-mail/desktop](https://github.com/nimbra-mail/desktop)     | yes                                  |
+| `pdfcraft`     | 0.23.2         | [storytold/pdfcraft](https://github.com/storytold/pdfcraft)       | yes                                  |
+| `photocraft`   | 0.24.6         | [storytold/photocraft](https://github.com/storytold/photocraft)   | yes                                  |
+| `rustidian`    | 0.1.15-macos.1 | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |
+| `vectorcraft`  | 0.26.0         | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | yes                                  |
+| `wordcraft`    | 0.21.0         | [storytold/wordcraft](https://github.com/storytold/wordcraft)     | yes                                  |
+| `zalux`        | 1.3.1          | [todo-laterx/zalux-r](https://github.com/todo-laterx/zalux-r)     | yes                                  |
 
 ## How it is published
 
@@ -52,7 +52,8 @@ system: make the system's `nixpkgs` follow `jnix/nixpkgs` rather than the other 
 ## Adding a package
 
 Add `packages/<name>/default.nix` as a flake-parts module setting `perSystem.packages.<name>`, and add the
-name to `updatable` in `scripts/update` if nix-update can bump it.
+name to `updatable` in `scripts/update` if nix-update can bump it. Add its row to the table above;
+`scripts/update` rewrites the row's version cell with each bump.
 
 An ArtCraft app from storytold is a `packages/<name>/default.nix` calling `packages/_craftapp` with its
 name, version, hash and description; it repackages the prebuilt Linux release. The apps' text tools

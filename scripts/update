@@ -18,6 +18,18 @@ all() {
   nix eval --json ".#packages.$system" --apply builtins.attrNames | jq -r --arg s "$system" '.[] | ".#packages.\($s).\(.)"'
 }
 
+# Writes a package's version into its row of the README table, padded to the cell's width.
+readme_version() {
+  local pkg=$1 version=$2
+  if ! grep -q "^| \`$pkg\` " README.md; then
+    echo "::warning::$pkg has no row in the README table"
+    return
+  fi
+  awk -v pkg="$pkg" -v version="$version" 'BEGIN { FS = OFS = "|" }
+    index($0, "| `" pkg "` ") == 1 { $3 = sprintf(" %-" (length($3) - 2) "s ", version) }
+    { print }' README.md > README.md.tmp && mv README.md.tmp README.md
+}
+
 commit() {
   git add -A
   git diff --cached --quiet || git commit -q -m "$1"
@@ -54,6 +66,7 @@ for pkg in "${updatable[@]}"; do
   new=$(nix eval --raw ".#packages.$system.$pkg.version")
   [[ $old == "$new" ]] && continue
   if build ".#packages.$system.$pkg"; then
+    readme_version "$pkg" "$new"
     commit "feat($pkg): bump to $new"
   else
     echo "::warning::$pkg $new doesn't build; kept $old"
