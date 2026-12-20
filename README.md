@@ -10,7 +10,7 @@ Third-party packages that nixpkgs lacks, built every day into the
 | `fcitx5-areca` | 8.3.35         | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)     | yes                                  |
 | `gridcraft`    | 0.20.0         | [storytold/gridcraft](https://github.com/storytold/gridcraft)     | yes                                  |
 | `mailcraft`    | 0.18.0         | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft)         | yes                                  |
-| `nimbra`       | 0.1.74         | [nimbra-mail/desktop](https://github.com/nimbra-mail/desktop)     | yes                                  |
+| `nimbra`       | 0.1.78         | [nimbra-mail/desktop](https://github.com/nimbra-mail/desktop)     | yes                                  |
 | `pdfcraft`     | 0.23.2         | [storytold/pdfcraft](https://github.com/storytold/pdfcraft)       | yes                                  |
 | `photocraft`   | 0.24.6         | [storytold/photocraft](https://github.com/storytold/photocraft)   | yes                                  |
 | `rustidian`    | 0.1.15         | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |
