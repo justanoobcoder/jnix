@@ -7,7 +7,7 @@ Third-party packages that nixpkgs lacks, built every day into the
 | -------------- | -------------- | ----------------------------------------------------------------- | ------------------------------------ |
 | `clice`        | 1.2.0          | [clice-io/clice](https://github.com/clice-io/clice)               | yes                                  |
 | `deckcraft`    | 0.20.0         | [storytold/deckcraft](https://github.com/storytold/deckcraft)     | yes                                  |
-| `fcitx5-areca` | 8.3.35         | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)     | yes                                  |
+| `fcitx5-areca` | 8.3.38         | [xhkzeroone/ArecaIME](https://github.com/xhkzeroone/ArecaIME)     | yes                                  |
 | `gridcraft`    | 0.20.0         | [storytold/gridcraft](https://github.com/storytold/gridcraft)     | yes                                  |
 | `mailcraft`    | 0.18.0         | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft)         | yes                                  |
 | `nimbra`       | 0.1.78         | [nimbra-mail/desktop](https://github.com/nimbra-mail/desktop)     | yes                                  |
