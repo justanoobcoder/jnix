@@ -8,11 +8,11 @@
       # from /nix (src/update_linux.rs).
       packages.nimbra = pkgs.stdenv.mkDerivation (finalAttrs: {
         pname = "nimbra";
-        version = "0.1.78";
+        version = "0.1.80";
 
         src = pkgs.fetchurl {
           url = "https://github.com/nimbra-mail/desktop/releases/download/v${finalAttrs.version}/nimbra-${finalAttrs.version}-linux-x86_64.tar.gz";
-          hash = "sha256-hw2/buqjezdRxvWJ1+fwZxPNY6nTbwAiCKTzgC0dcts=";
+          hash = "sha256-7ThFDSIgeVnY1/Byb0QrFz/E39WMgOk0yS2dq/SWNMM=";
         };
 
         nativeBuildInputs = with pkgs; [
