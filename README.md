@@ -16,7 +16,7 @@ Third-party packages that nixpkgs lacks, built every day into the
 | `rustidian`    | 0.1.15         | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |
 | `vectorcraft`  | 0.27.0         | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | yes                                  |
 | `wordcraft`    | 0.21.0         | [storytold/wordcraft](https://github.com/storytold/wordcraft)     | yes                                  |
-| `zalux`        | 1.4.0          | [todo-laterx/zalux-r](https://github.com/todo-laterx/zalux-r)     | yes                                  |
+| `zalux`        | 1.4.1          | [todo-laterx/zalux-r](https://github.com/todo-laterx/zalux-r)     | yes                                  |
 
 ## How it is published
 
