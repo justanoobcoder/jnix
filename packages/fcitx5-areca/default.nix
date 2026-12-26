@@ -11,13 +11,13 @@
     {
       packages.fcitx5-areca = pkgs.stdenv.mkDerivation (finalAttrs: {
         pname = "fcitx5-areca";
-        version = "8.3.38";
+        version = "8.3.39";
 
         src = pkgs.fetchFromGitHub {
           owner = "xhkzeroone";
           repo = "ArecaIME";
           tag = "v${finalAttrs.version}";
-          hash = "sha256-ubdFCWpRx8hjx2KU3RzKtk37CPtZdED5e/ea0GvNTPA=";
+          hash = "sha256-heucO1MqC7L2QTe2hBGxpi8JAqoNolSaMd3v/8nM/nU=";
           fetchSubmodules = true;
         };
 
