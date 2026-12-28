@@ -8,22 +8,22 @@
       # catches up.
       packages.zalux = pkgs.rustPackages_1_100.rustPlatform.buildRustPackage (finalAttrs: {
         pname = "zalux";
-        version = "1.5.0";
+        version = "1.6.0";
 
         src = pkgs.fetchFromGitHub {
           owner = "todo-laterx";
           repo = "zalux-r";
           tag = "v${finalAttrs.version}";
-          hash = "sha256-46W3GDLisabxC6XbTjQqnOrqBwz4dWTd/3Gv4zugU+U=";
+          hash = "sha256-uENYId/NQ7dk+fuCwgNkUjL09q4Nwv3lJy/yZVeMU+Y=";
         };
 
-        cargoHash = "sha256-+0R2ronhpNeOyy6cgw2QXqzac05qC+NJg00ZXzvSGmo=";
+        cargoHash = "sha256-62YOLj+knuUAEXDrod40l/Ht/ICJ2j0Uul60TceCmUA=";
 
         # The app writes its own path into the autostart entry. Here that would be the unwrapped
         # binary in the store, which breaks on the next garbage collection.
         postPatch = ''
           substituteInPlace src/system/window_state.rs \
-            --replace-fail 'Exec=\"{exe}\"' 'Exec=zalux-r'
+            --replace-fail 'linux_autostart_content(&exe)' 'linux_autostart_content("zalux-r")'
 
           # GPUI's Wayland backend neither reports the text around the cursor nor deletes it when
           # asked to, so input methods can't edit committed text.
