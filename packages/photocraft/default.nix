@@ -4,8 +4,8 @@
     {
       packages.photocraft = pkgs.callPackage ../_craftapp {
         pname = "photocraft";
-        version = "0.24.6";
-        hash = "sha256-tP4llN8UgaPCQ0js+qsmEehZT3Vzc7cJdfWAJjWieFk=";
+        version = "0.25.0";
+        hash = "sha256-P6L9K9YbntdwOyp/q/f+N009vyMYOI/PMGBdB2OSA4w=";
         description = "Photoshop-style image editor";
       };
     };

@@ -12,7 +12,7 @@ Third-party packages that nixpkgs lacks, built every day into the
 | `mailcraft`    | 0.19.0         | [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft)         | yes                                  |
 | `nimbra`       | 0.1.89         | [nimbra-mail/desktop](https://github.com/nimbra-mail/desktop)     | yes                                  |
 | `pdfcraft`     | 0.23.2         | [storytold/pdfcraft](https://github.com/storytold/pdfcraft)       | yes                                  |
-| `photocraft`   | 0.24.6         | [storytold/photocraft](https://github.com/storytold/photocraft)   | yes                                  |
+| `photocraft`   | 0.25.0         | [storytold/photocraft](https://github.com/storytold/photocraft)   | yes                                  |
 | `rustidian`    | 0.1.16         | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |
 | `vectorcraft`  | 0.27.0         | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | yes                                  |
 | `wordcraft`    | 0.22.0         | [storytold/wordcraft](https://github.com/storytold/wordcraft)     | yes                                  |
