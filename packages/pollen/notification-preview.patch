@@ -1,0 +1,125 @@
+diff --git a/desktop/dbus/notification/notification_service.cpp b/desktop/dbus/notification/notification_service.cpp
+index 5e5b121..4d2ed4e 100644
+--- a/desktop/dbus/notification/notification_service.cpp
++++ b/desktop/dbus/notification/notification_service.cpp
+@@ -16,6 +16,7 @@
+ #include <string>
+ #include <tuple>
+ #include <unistd.h>
++#include <utility>
+ 
+ namespace {
+   constexpr Logger kLog("notification");
+@@ -383,6 +384,38 @@ namespace notification_dbus {
+       return out;
+     }
+ 
++    // A wide picture sent by path, such as a camera snapshot, is shown large. Avatars are small or about square.
++    std::optional<NotificationPreview> previewFromImagePath(
++        const std::map<std::string, sdbus::Variant>& hints, const std::optional<NotificationImageData>& image
++    ) {
++      constexpr std::int32_t kMinWidth = 320;
++      constexpr float kMinAspect = 1.3F;
++      if (!image.has_value()
++          || image->width < kMinWidth
++          || static_cast<float>(image->width) < static_cast<float>(image->height) * kMinAspect) {
++        return std::nullopt;
++      }
++      // The pixels win over the path when an app sends both, and the preview needs a file.
++      for (const char* key : {"image-data", "image_data", "icon_data"}) {
++        if (hints.contains(key)) {
++          return std::nullopt;
++        }
++      }
++      for (const char* key : {"image-path", "image_path"}) {
++        if (const auto it = hints.find(key); it != hints.end()) {
++          try {
++            return NotificationPreview{
++                .path = uri::normalizeFileUrl(it->second.get<std::string>()),
++                .width = image->width,
++                .height = image->height,
++            };
++          } catch (...) {
++          }
++        }
++      }
++      return std::nullopt;
++    }
++
+   } // namespace
+ 
+   std::optional<NotificationImageData> notifyImageDataFromHints(const std::map<std::string, sdbus::Variant>& hints) {
+@@ -432,6 +465,10 @@ namespace notification_dbus {
+   ) {
+     const int32_t timeout = normalizeNotifyExpireTimeout(expire_timeout);
+     const auto sanitizedActions = sanitizeNotifyActions(actions);
++    auto imageData = notifyImageDataFromHints(hints);
++    auto preview = previewFromImagePath(hints, imageData);
++    // With the picture in the preview, the icon slot is the app's again.
++    const auto iconHints = preview.has_value() ? std::map<std::string, sdbus::Variant>{} : hints;
+ 
+     return manager.addOrReplace(
+         NotificationRequest{
+@@ -445,9 +482,10 @@ namespace notification_dbus {
+             .origin = NotificationOrigin::External,
+             .transient = notifyTransientFromHints(hints),
+             .actions = sanitizedActions,
+-            .icon = notifyIcon(app_name, app_icon, hints),
+-            .iconIsAppIcon = notifyIconIsAppIcon(app_icon, hints),
+-            .imageData = notifyImageDataFromHints(hints),
++            .icon = notifyIcon(app_name, app_icon, iconHints),
++            .iconIsAppIcon = notifyIconIsAppIcon(app_icon, iconHints),
++            .imageData = std::move(imageData),
++            .preview = std::move(preview),
+             .category = notifyCategoryFromHints(hints),
+             .desktopEntry = notifyDesktopEntryFromHints(hints),
+         }
+diff --git a/desktop/notification/notification.h b/desktop/notification/notification.h
+index ceb7c73..a6c88d6 100644
+--- a/desktop/notification/notification.h
++++ b/desktop/notification/notification.h
+@@ -47,7 +47,7 @@ struct NotificationImageData {
+   bool operator==(const NotificationImageData&) const = default;
+ };
+ 
+-// Large image shown under the body of an internal notification, such as a screenshot.
++// Large image shown under the body, such as a screenshot or a wide picture that an app sends by path.
+ struct NotificationPreview {
+   std::string path;
+   std::int32_t width = 0;
+diff --git a/desktop/notification/notification_manager.cpp b/desktop/notification/notification_manager.cpp
+index 9d5c1b5..da9e8c9 100644
+--- a/desktop/notification/notification_manager.cpp
++++ b/desktop/notification/notification_manager.cpp
+@@ -271,7 +271,6 @@ uint32_t NotificationManager::addOrReplace(NotificationRequest request) {
+   auto& imageData = request.imageData;
+   if (request.origin != NotificationOrigin::Internal) {
+     request.actionIcons = false;
+-    request.preview.reset();
+   }
+   auto& category = request.category;
+   auto& desktopEntry = request.desktopEntry;
+diff --git a/desktop/shell/notification/card.cpp b/desktop/shell/notification/card.cpp
+index b8fe07f..47a0b5c 100644
+--- a/desktop/shell/notification/card.cpp
++++ b/desktop/shell/notification/card.cpp
+@@ -37,7 +37,7 @@ namespace {
+   constexpr float kIconReferenceSize = 36.0F;
+   constexpr float kIconTextGap = Style::spaceSm;
+   constexpr float kActionGap = Style::spaceXs;
+-  constexpr float kPreviewMaxHeight = 140.0F;
++  constexpr float kPreviewMaxHeight = 180.0F;
+   constexpr float kProgressInset = Style::spaceMd;
+   constexpr float kProgressHeight = 3.0F;
+   constexpr float kContentSlideOffset = 12.0F; // subtle foreground slide during reveal/retract
+@@ -342,7 +342,9 @@ namespace {
+ ToastContent::ToastContent(const Notification& notification)
+     : notificationId(notification.id), appName(notificationDisplayAppName(notification)), summary(notification.summary),
+       body(notification.body), actions(notification.actions), icon(notification.icon),
+-      iconIsAppIcon(notification.iconIsAppIcon), imageData(notification.imageData),
++      iconIsAppIcon(notification.iconIsAppIcon),
++      // The preview already shows the picture; only the history needs the small one.
++      imageData(notification.preview.has_value() ? std::nullopt : notification.imageData),
+       actionIcons(notification.actionIcons), preview(notification.preview), urgency(notification.urgency),
+       displayDurationMs(notification.timeout > 0 ? notification.timeout : -1) {}
+ 

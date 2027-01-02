@@ -51,11 +51,32 @@
         "type": "github"
       }
     },
+    "pollen": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798884027,
+        "narHash": "sha256-W2oxdgq0ZgA8/ePuKgZTH6qZJG/HMEZUrvGVKvcsbVg=",
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "rev": "afe11ac88e49922f6141333ced02c8a3b64bd23f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "pollen",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
         "import-tree": "import-tree",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "pollen": "pollen"
       }
     }
   },

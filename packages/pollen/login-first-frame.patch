@@ -1,0 +1,14 @@
+diff --git a/greeter/src/manager/main.cpp b/greeter/src/manager/main.cpp
+index 7c399f2..21b64bb 100644
+--- a/greeter/src/manager/main.cpp
++++ b/greeter/src/manager/main.cpp
+@@ -188,7 +188,8 @@ namespace greeter::manager {
+             || peer.uid != prepared.owner
+             || (prepared.owner == greeter.uid && peer.pid != child)
+             || !sendFrame(m_peer, greeter)
+-            || !receive(m_peer, tag, 3000)
++            // NVIDIA can take about 5 seconds to present the first frame after a refresh rate change.
++            || !receive(m_peer, tag, 15000)
+             || tag != 'R'
+             || activeTerminal() != vt) {
+           std::fputs("pollen-login: compositor did not take over the terminal\n", stderr);

@@ -13,6 +13,7 @@ Third-party packages that nixpkgs lacks, built every day into the
 | `nimbra`       | 0.1.94         | [nimbra-mail/desktop](https://github.com/nimbra-mail/desktop)     | yes                                  |
 | `pdfcraft`     | 0.23.2         | [storytold/pdfcraft](https://github.com/storytold/pdfcraft)       | yes                                  |
 | `photocraft`   | 0.25.0         | [storytold/photocraft](https://github.com/storytold/photocraft)   | yes                                  |
+| `pollen`       | afe11ac        | [noctalia-dev/pollen](https://github.com/noctalia-dev/pollen)     | yes, to the newest commit            |
 | `rustidian`    | 0.1.17         | [MasihMoafi/rustidian](https://github.com/MasihMoafi/rustidian)   | yes                                  |
 | `vectorcraft`  | 0.27.0         | [storytold/vectorcraft](https://github.com/storytold/vectorcraft) | yes                                  |
 | `wordcraft`    | 0.22.0         | [storytold/wordcraft](https://github.com/storytold/wordcraft)     | yes                                  |
@@ -22,7 +23,7 @@ Third-party packages that nixpkgs lacks, built every day into the
 
 `.github/workflows/publish.yml` runs daily at 21:17 (Asia/Ho_Chi_Minh), on every push to `main`
 that touches more than Markdown files, and by hand. A daily run first runs `scripts/update`: it
-bumps nixpkgs, then each package with [nix-update](https://github.com/Mic92/nix-update), one
+bumps nixpkgs, then Pollen, then each package with [nix-update](https://github.com/Mic92/nix-update), one
 commit each. A bump that doesn't build is dropped and the run fails after publishing the
 rest. The run then builds every package, pushes the closures to Cachix, pushes the bumps to
 `main` and moves the `cachix` branch.
@@ -54,6 +55,13 @@ system: make the system's `nixpkgs` follow `jnix/nixpkgs` rather than the other 
 Add `packages/<name>/default.nix` as a flake-parts module setting `perSystem.packages.<name>`, and add the
 name to `updatable` in `scripts/update` if nix-update can bump it. Add its row to the table above;
 `scripts/update` rewrites the row's version cell with each bump.
+
+`pollen` is not one package but the parts of the Pollen desktop: `pollen-desktop`, `pollen-session`,
+`pollen-greeter`, `pollen-settings`, `pollen-calc`, `luciole`, `umbriel` and
+`xdg-desktop-portal-umbriel`. They come from upstream's flake, the `pollen` input, with the patches in
+`packages/pollen`. A commit that a patch no longer applies to fails its bump, and the run keeps the old
+one until the patch is rebased. Upstream's NixOS module for the login screen is at
+`inputs.jnix.inputs.pollen.nixosModules.pollen-login`; set its `package` to jnix's `pollen-greeter`.
 
 An ArtCraft app from storytold is a `packages/<name>/default.nix` calling `packages/_craftapp` with its
 name, version, hash and description; it repackages the prebuilt Linux release. The apps' text tools

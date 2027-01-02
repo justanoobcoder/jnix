@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bumps nixpkgs and every package that follows an upstream release, one commit each. A bump that
+# Bumps nixpkgs, Pollen and every package that follows an upstream release, one commit each. A bump that
 # doesn't build is dropped and reported, so the others still go out; the script then fails so the
 # run shows it.
 set -uo pipefail
@@ -41,6 +41,17 @@ else
   echo "::warning::nixpkgs update doesn't build; kept the old lock"
   git checkout -- flake.lock
   failed+=(nixpkgs)
+fi
+
+# Pollen has no releases, so it follows the newest commit of its main branch.
+if nix flake update pollen && mapfile -t attrs < <(all) && build "${attrs[@]}"; then
+  rev=$(jq -r '.nodes.pollen.locked.rev[:7]' flake.lock)
+  git diff --quiet flake.lock || readme_version pollen "$rev"
+  commit "feat(pollen): bump to $rev"
+else
+  echo "::warning::the newest Pollen doesn't build; kept the old lock"
+  git checkout -- flake.lock
+  failed+=(pollen)
 fi
 
 for pkg in "${updatable[@]}"; do
